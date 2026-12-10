@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.view.Gravity
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.SeekBar
 import android.widget.TextView
 
 class MainActivity : Activity() {
@@ -13,6 +14,8 @@ class MainActivity : Activity() {
     private lateinit var rootLayout: LinearLayout
     private lateinit var orderInput: EditText
     private lateinit var dishesInput: EditText
+    private lateinit var tipSlider: SeekBar
+    private lateinit var tipLabel: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,16 +40,37 @@ class MainActivity : Activity() {
         addLabel("Сумма заказа:")
         orderInput = EditText(this).apply {
             hint = "Введите сумму заказа"
-            inputType = 8194 // numberDecimal
+            inputType = 8194
         }
         rootLayout.addView(orderInput)
 
         addLabel("Количество блюд:")
         dishesInput = EditText(this).apply {
             hint = "Введите количество блюд"
-            inputType = 2 // number
+            inputType = 2
         }
         rootLayout.addView(dishesInput)
+
+        addLabel("Чаевые:")
+        tipLabel = TextView(this).apply {
+            text = "0%"
+            textSize = 18f
+            setTextColor(Color.BLACK)
+        }
+        rootLayout.addView(tipLabel)
+
+        tipSlider = SeekBar(this).apply {
+            max = 25
+            progress = 0
+        }
+        rootLayout.addView(tipSlider)
+
+        val sliderLabels = TextView(this).apply {
+            text = "0                                      25"
+            textSize = 14f
+            setTextColor(Color.BLACK)
+        }
+        rootLayout.addView(sliderLabels)
 
         setContentView(rootLayout)
     }
