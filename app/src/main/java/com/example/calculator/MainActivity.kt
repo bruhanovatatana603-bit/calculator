@@ -4,12 +4,15 @@ import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
 import android.view.Gravity
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 
 class MainActivity : Activity() {
 
     private lateinit var rootLayout: LinearLayout
+    private lateinit var orderInput: EditText
+    private lateinit var dishesInput: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,6 +33,20 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
         }
         rootLayout.addView(title)
+
+        addLabel("Сумма заказа:")
+        orderInput = EditText(this).apply {
+            hint = "Введите сумму заказа"
+            inputType = 8194 // numberDecimal
+        }
+        rootLayout.addView(orderInput)
+
+        addLabel("Количество блюд:")
+        dishesInput = EditText(this).apply {
+            hint = "Введите количество блюд"
+            inputType = 2 // number
+        }
+        rootLayout.addView(dishesInput)
 
         setContentView(rootLayout)
     }
